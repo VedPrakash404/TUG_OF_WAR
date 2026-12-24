@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Tug of War</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="menuScreen" class="screen active" aria-labelledby="gameTitle">
+      <div class="menu-card">
+        <p class="eyebrow">Real-time multiplayer</p>
+        <h1 id="gameTitle">Math <span>Tug of War</span></h1>
+        <p class="subtitle">Solve first. Pull harder. Win the rope.</p>
+        <label for="playerName">Player name</label>
+        <input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Your name">
+        <div class="menu-actions">
+          <button id="createRoomButton" class="primary">Create room</button>
+          <div class="join-row">
+            <input id="roomIdInput" maxlength="12" autocomplete="off" placeholder="ROOM ID">
+            <button id="joinRoomButton" class="secondary">Join room</button>
+          </div>
+        </div>
+        <p id="menuError" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="waitingScreen" class="screen" aria-labelledby="waitingTitle">
+      <div class="panel waiting-card">
+        <p class="eyebrow">Waiting room</p>
+        <h2 id="waitingTitle">Room <span id="waitingRoomId"></span></h2>
+        <p>Share this room ID with a friend.</p>
+        <div id="playerSlots" class="player-slots"></div>
+        <button id="readyButton" class="primary">I'm ready</button>
+        <button id="leaveWaitingButton" class="text-button">Leave room</button>
+        <p id="waitingError" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="gameplayScreen" class="screen" aria-labelledby="gameTitlePlay">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">Match in progress</p>
+          <h2 id="gameTitlePlay">Math Tug of War</h2>
+        </div>
+        <div class="scoreboard">
+          <div><span id="playerOneName">Player 1</span><strong id="playerOneScore">0</strong></div>
+          <div><span id="playerTwoName">Player 2</span><strong id="playerTwoScore">0</strong></div>
+        </div>
+      </header>
+      <div class="game-layout">
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="540" aria-label="Tug of war game board"></canvas>
+          <div id="roundNotification" class="round-notification" aria-live="polite"></div>
+        </div>
+        <aside class="question-card">
+          <p id="roundLabel">Round 1</p>
+          <div id="questionText" class="question">?</div>
+          <form id="answerForm">
+            <label for="answerInput">Your answer</label>
+            <div class="answer-row">
+              <input id="answerInput" inputmode="numeric" autocomplete="off" placeholder="Enter answer">
+              <button class="primary" type="submit">Pull!</button>
+            </div>
+          </form>
+          <div class="timer-track"><span id="timerBar"></span></div>
+          <p id="timerText" class="timer-text">10.0 seconds</p>
+          <p id="answerFeedback" class="feedback" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen" aria-labelledby="resultTitle">
+      <div class="panel result-card">
+        <p class="eyebrow">Match complete</p>
+        <h2 id="resultTitle">Winner!</h2>
+        <p id="resultMessage"></p>
+        <div id="finalScores" class="final-scores"></div>
+        <button id="playAgainButton" class="primary">Play again</button>
+        <button id="mainMenuButton" class="secondary">Main menu</button>
+      </div>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
